@@ -1,0 +1,284 @@
+/* Gaya Utama: Dark Mode Total */
+body {
+    background-color: #0d0b14; 
+    color: #e2dbf0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden; 
+    min-height: 100vh;
+    width: 100vw;
+}
+
+#binary-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.screen-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease, transform 0.4s ease;
+    transform: scale(0.98);
+    box-sizing: border-box;
+    z-index: 1;
+    overflow-y: auto; 
+}
+
+.active-screen {
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    transform: scale(1) !important;
+}
+
+/* --- WELCOME SCREEN --- */
+.tech-welcome-box {
+    background-color: rgba(13, 11, 20, 0.85); 
+    padding: 30px 20px;
+    border-radius: 12px;
+    border: 1px solid rgba(168, 85, 247, 0.25);
+    backdrop-filter: blur(8px); 
+    box-shadow: 0 0 35px rgba(13, 11, 20, 0.95);
+    max-width: 90%; 
+}
+
+.coding-terminal-header {
+    font-family: 'Courier New', Courier, monospace;
+    font-size: calc(0.75rem + 0.3vw); 
+    line-height: 1.6;
+}
+
+.explore-title {
+    font-size: calc(1.6rem + 1.2vw); 
+    cursor: pointer;
+    letter-spacing: 2px;
+    transition: all 0.3s ease;
+    user-select: none;
+    word-wrap: break-word; 
+}
+
+.explore-title:hover {
+    transform: scale(1.02);
+    text-shadow: 0 0 20px rgba(168, 85, 247, 0.8);
+}
+
+.tech-hint-text {
+    color: #a855f7 !important;
+    text-shadow: 0 0 8px rgba(168, 85, 247, 0.6);
+    letter-spacing: 1px;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: calc(0.75rem + 0.2vw);
+}
+
+.text-purple-muted {
+    color: rgba(168, 85, 247, 0.6) !important;
+}
+
+.animate-pulse {
+    animation: pulse 2s infinite;
+}
+@keyframes pulse {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 1; }
+}
+
+/* --- GAYA SLOGAN WARNA-WARNI NEON --- */
+.sub-title-neon {
+    font-size: 1.15rem;
+    letter-spacing: 1px;
+    font-family: 'Segoe UI', sans-serif;
+}
+.neon-cyan {
+    color: #00f2fe;
+    text-shadow: 0 0 10px rgba(0, 242, 254, 0.6);
+}
+.neon-green {
+    color: #4ade80;
+    text-shadow: 0 0 10px rgba(74, 222, 128, 0.6);
+}
+
+/* --- LAYER MENU UTAMA --- */
+.menu-navigation-box {
+    width: 100%;
+    max-width: 280px;
+}
+
+.btn-menu-tech {
+    background-color: rgba(13, 11, 20, 0.8);
+    border: 1px solid rgba(168, 85, 247, 0.35);
+    color: #e2dbf0;
+    padding: 14px 20px;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+
+.btn-menu-tech:hover {
+    background-color: #a855f7;
+    color: #0b090f;
+    box-shadow: 0 0 25px rgba(168, 85, 247, 0.6);
+    border-color: #a855f7;
+}
+
+/* --- KONTEN PANE & TOMBOL BACK --- */
+.tab-pane-content {
+    width: 100%;
+    height: 100%;
+}
+
+.btn-back {
+    background: rgba(13, 11, 20, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #aaa;
+    padding: 8px 16px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+}
+
+.btn-back:hover {
+    border-color: #a855f7;
+    color: #a855f7;
+}
+
+.purple-glow {
+    color: #a855f7 !important;
+    text-shadow: 0 0 15px rgba(168, 85, 247, 0.9);
+}
+
+.card-member {
+    background-color: rgba(13, 11, 20, 0.85);
+    border: 1px solid rgba(168, 85, 247, 0.15);
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.card-member:hover {
+    border-color: #a855f7;
+    box-shadow: 0 0 15px rgba(168, 85, 247, 0.3);
+    transform: translateY(-3px);
+}
+
+.avatar-box {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    border: 2px solid rgba(168, 85, 247, 0.4);
+    overflow: hidden; 
+    background-color: #161224;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.member-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; 
+}
+
+/* --- KOTAK PROFIL FULLSCREEN --- */
+.profile-slide-box {
+    background-color: rgba(15, 12, 25, 0.9);
+    border: 1px solid rgba(168, 85, 247, 0.35);
+    border-radius: 16px;
+    box-shadow: 0 0 35px rgba(168, 85, 247, 0.15);
+    width: 100%;
+    transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.btn-member-nav {
+    background: rgba(20, 15, 35, 0.8);
+    border: 1px solid #a855f7;
+    color: #a855f7;
+    font-family: 'Courier New', Courier, monospace;
+    font-weight: bold;
+    padding: 8px 24px;
+    font-size: 0.95rem;
+    letter-spacing: 1px;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+
+.btn-member-nav:hover {
+    background-color: #a855f7;
+    color: #0d0b14;
+    box-shadow: 0 0 20px rgba(168, 85, 247, 0.6);
+}
+
+/* --- WARNA DATA PRIBADI (ATAS) --- */
+.hacker-label-pribadi {
+    color: #38bdf8 !important; 
+    font-family: 'Courier New', Courier, monospace;
+    font-weight: bold;
+}
+
+.hacker-text-pribadi {
+    color: #ffffff !important; 
+    font-family: 'Courier New', Courier, monospace;
+}
+
+.hacker-label-skills {
+    color: #f43f5e !important; 
+    font-family: 'Courier New', Courier, monospace;
+    font-weight: bold;
+}
+
+.hacker-text-skills {
+    color: #fbbf24 !important; 
+    font-family: 'Courier New', Courier, monospace;
+}
+
+/* --- WARNA DESKRIPSI TUGAS (BAWAH) --- */
+.hacker-label-desc {
+    color: #a855f7 !important; 
+    font-family: 'Courier New', Courier, monospace;
+    font-weight: bold;
+}
+
+.hacker-text-desc {
+    color: #4ade80 !important; 
+    font-family: 'Courier New', Courier, monospace;
+    text-shadow: 0 0 4px rgba(74, 222, 128, 0.2);
+}
+
+/* --- GAYA HALAMAN CONTACT BARU --- */
+.contact-card {
+    background-color: rgba(15, 12, 25, 0.9);
+    border: 1px solid rgba(168, 85, 247, 0.25);
+    border-radius: 8px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+}
+.contact-label {
+    color: #38bdf8;
+    font-family: 'Courier New', Courier, monospace;
+    font-weight: bold;
+    display: inline-block;
+    width: 190px;
+}
+.contact-link {
+    color: #4ade80;
+    font-family: 'Courier New', Courier, monospace;
+    text-decoration: none;
+    transition: all 0.2s;
+}
+.contact-link:hover {
+    color: #ffffff;
+    text-shadow: 0 0 8px #4ade80;
+}

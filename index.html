@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZARD Interactive</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <canvas id="binary-canvas"></canvas>
+
+    <div id="welcome-screen" class="screen-layer active-screen d-flex align-items-center justify-content-center">
+        <div class="container text-center position-relative tech-welcome-box px-3">
+            <div class="coding-terminal-header mb-3">
+                <span class="purple-glow">// STABLE_CONNECTION_ESTABLISHED</span><br>
+                <span class="text-purple-muted text-uppercase fs-7">[ ZARD_SYSTEM: INITIALIZED ]</span>
+            </div>
+            <h1 class="explore-title fw-bold text-white" onclick="enterStudio()">
+                EXPLORE <span class="purple-glow">ZARD INTERACTIVE</span>
+            </h1>
+            <p class="mt-4 animate-pulse fw-semibold tech-hint-text">
+                [ RUN_INIT_SEQUENCE: CLICK TO ENTER ]
+            </p>
+        </div>
+    </div>
+
+
+    <div id="main-menu-screen" class="screen-layer d-flex align-items-center justify-content-center">
+        <div class="text-center container px-3">
+            <img src="assets/logo.jpeg" alt="ZARD Logo" class="mb-4" style="max-width: 140px; height: auto; filter: drop-shadow(0 0 15px rgba(168, 85, 247, 0.5)); border-radius: 8px;">
+            <h2 class="fw-bold text-white mb-2">ZARD <span class="purple-glow">INTERACTIVE</span></h2>
+            <p class="mb-5 fw-semibold sub-title-neon">
+                <span class="neon-cyan">4 Minds.</span> <span class="neon-green">Endless Creativity.</span>
+            </p>
+
+            <div class="d-flex flex-column gap-3 menu-navigation-box mx-auto">
+                <button class="btn btn-menu-tech" onclick="openTab('about-pane')">ABOUT US</button>
+                <button class="btn btn-menu-tech" onclick="openTab('works-pane')">OUR WORKS</button>
+                <button class="btn btn-menu-tech" onclick="openTab('contact-pane')">CONTACT</button>
+            </div>
+        </div>
+    </div>
+
+
+    <div id="content-container" class="screen-layer">
+        
+        <div id="about-pane" class="tab-pane-content d-none align-items-center justify-content-center">
+            <div class="container py-5 text-center">
+                <button class="btn btn-back mb-4" onclick="backToMenu()">← BACK TO MENU</button>
+                
+                <h2 class="display-5 fw-bold text-white mb-3"><span class="purple-glow">ZARD</span></h2>
+                <p class="text-muted mb-5">Empat pikiran ambisius di balik ZARD Interactive</p>
+                
+                <div class="row g-4 justify-content-center text-start">
+                    <div class="col-md-3 col-sm-6">
+                        <div class="card-member text-center p-4" onclick="showFullProfile(0)">
+                            <div class="avatar-box mx-auto mb-3">
+                                <img src="assets/foto1.jpg" alt="ZARD Member" class="member-img" id="grid-img-0">
+                            </div>
+                            <h4 class="text-white fs-5" id="grid-name-0">Nama Anggota A</h4>
+                            <p class="purple-glow fw-semibold small mb-0" id="grid-role-0">Digital Artist</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-sm-6">
+                        <div class="card-member text-center p-4" onclick="showFullProfile(1)">
+                            <div class="avatar-box mx-auto mb-3">
+                                <img src="assets/foto2.jpg" alt="ZARD Member" class="member-img" id="grid-img-1">
+                            </div>
+                            <h4 class="text-white fs-5" id="grid-name-1">Nama Anggota B</h4>
+                            <p class="purple-glow fw-semibold small mb-0" id="grid-role-1">Video Editor</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-sm-6">
+                        <div class="card-member text-center p-4" onclick="showFullProfile(2)">
+                            <div class="avatar-box mx-auto mb-3">
+                                <img src="assets/foto3.jpg" alt="ZARD Member" class="member-img" id="grid-img-2">
+                            </div>
+                            <h4 class="text-white fs-5" id="grid-name-2">Nama Anggota C</h4>
+                            <p class="purple-glow fw-semibold small mb-0" id="grid-role-2">Infographics</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-sm-6">
+                        <div class="card-member text-center p-4" onclick="showFullProfile(3)">
+                            <div class="avatar-box mx-auto mb-3">
+                                <img src="assets/foto4.jpg" alt="ZARD Member" class="member-img" id="grid-img-3">
+                            </div>
+                            <h4 class="text-white fs-5" id="grid-name-3">Nama Anggota D</h4>
+                            <p class="purple-glow fw-semibold small mb-0" id="grid-role-3">Developer</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="works-pane" class="tab-pane-content d-none align-items-center justify-content-center">
+    <div class="container py-5 text-center">
+        <button class="btn btn-back mb-4" onclick="backToMenu()">← BACK TO MENU</button>
+        
+        <div class="mb-3">
+            <img src="assets/logo.jpeg" alt="ZARD Logo" style="max-width: 100px; height: auto; filter: drop-shadow(0 0 12px rgba(168, 85, 247, 0.4)); border-radius: 6px;">
+        </div>
+
+        <h2 class="display-5 fw-bold text-white mb-5">OUR <span class="purple-glow">WORKS</span></h2>
+        <p class="fs-5 text-secondary">Section proyek game, video, dan infografis akan tampil di sini.</p>
+    </div>
+</div>
+
+        <div id="contact-pane" class="tab-pane-content d-none align-items-center justify-content-center">
+            <div class="container py-5 text-center">
+                <button class="btn btn-back mb-4" onclick="backToMenu()">← BACK TO MENU</button>
+                <h2 class="display-5 fw-bold text-white mb-3">GET IN <span class="purple-glow">TOUCH</span></h2>
+                <p class="text-muted mb-5">Hubungi tim kami atau pantau perkembangan proyek kami di platform berikut:</p>
+                
+                <div class="row justify-content-center">
+                    <div class="col-md-6 col-12">
+                        <div class="contact-card p-4 text-start">
+                            <div class="mb-3">
+                                <span class="contact-label">[ EMAIL_SYS ] :</span>
+                                <a href="mailto:zard.interactive01@gmail.com" class="contact-link">zard.interactive01@gmail.com</a>
+                            </div>
+                            <div class="mb-3">
+                                <span class="contact-label">[ INSTAGRAM ] :</span>
+                                <a href="https://www.instagram.com/zard.interactive/" target="_blank" class="contact-link">@zard.interactive</a>
+                            </div>
+                            <div class="mb-0">
+                                <span class="contact-label">[ LOCATION_NODE ] :</span>
+                                <span class="text-white font-monospace">MAN 1 KOTA KEDIRI</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+
+    <div id="full-profile-screen" class="screen-layer d-flex align-items-center justify-content-center">
+        <div class="container custom-profile-layout">
+            <div class="row justify-content-center">
+                <div class="col-lg-6 col-md-9 col-12 text-center px-4">
+                    
+                    <button class="btn btn-back mb-4" onclick="closeFullProfile()">← BACK TO LIST</button>
+                    
+                    <div class="profile-slide-box p-4 text-center mb-4" id="active-slide-card">
+                        <div class="coding-terminal-header text-start mb-3">
+                            <span class="text-white fw-bold" id="p-code">// OVERRIDE_ACCESS_GRANTED</span>
+                        </div>
+                        
+                        <div class="avatar-box mx-auto mb-4" style="width: 110px; height: 110px; border-width: 3px;">
+                            <img src="" alt="ZARD Core" id="p-img" class="member-img">
+                        </div>
+                        
+                        <div class="text-start px-2 small mb-3">
+                            <p class="mb-2"><span class="hacker-label-pribadi">FULL_NAME:</span> <span id="p-fullname" class="hacker-text-pribadi">Nama Lengkap</span></p>
+                            <p class="mb-2"><span class="hacker-label-pribadi">DATE_OF_BIRTH:</span> <span id="p-ttl" class="hacker-text-pribadi">Tempat, Tanggal Lahir</span></p>
+                            <p class="mb-2"><span class="hacker-label-pribadi">ASSIGNED_ROLE:</span> <span id="p-role" class="hacker-text-pribadi">Tugas Utama / Role</span></p>
+                            <p class="mb-0"><span class="hacker-label-skills">CORE_SKILLS:</span> <span id="p-skills" class="hacker-text-skills">Daftar skill.</span></p>
+                        </div>
+
+                        <hr class="border-secondary my-3">
+                        
+                        <div class="text-start px-2 small">
+                            <p class="mb-1"><span class="hacker-label-desc">DESCRIPTION_SYS:</span></p>
+                            <p id="p-desc" class="hacker-text-desc" style="text-align: justify; line-height: 1.5;">Detail penjabaran tugas secara mendalam.</p>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-center gap-3 mt-3 mb-4">
+                        <button class="btn btn-member-nav" onclick="navigateLoop(-1)">[ PREV ]</button>
+                        <button class="btn btn-member-nav" onclick="navigateLoop(1)">[ NEXT ]</button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        const teamMembers = [
+            { 
+                code: "// SYNC_NODE_ALPHA", 
+                fullname: "Muhammad Zakarya Alfirdaus", 
+                ttl: "Kediri, 27 Januari 2009",
+                role: "Digital Artist / UI Designer", 
+                img: "assets/foto1.jpg", 
+                skills: "Canva, Ibispaint, Pixellab",
+                desc: "Merancang seluruh aset ilustrasi digital (2D/3D), mendesain tata letak antarmuka (User Interface), serta menentukan palet warna estetika yang digunakan di seluruh media ZARD." 
+            },
+            { 
+                code: "// SYNC_NODE_BETA", 
+                fullname: "Allan Yannuar Robbi Dwi Putra", 
+                ttl: "Kediri, 26 Januari 2010",
+                role: "Video Editor & FX Specialist", 
+                img: "assets/foto2.jpg", 
+                skills: "Alight Motion, Figma, DaVinci Resolve",
+                desc: "Berperan dalam mengolah visual bergerak, merangkai cuplikan potongan video, serta memoles efek transisi sinematik agar hasil karya tim terlihat memukau saat dipublikasikan." 
+            },
+            { 
+                code: "// SYNC_NODE_RHO", 
+                fullname: "Reyvanno Axelleon Kurniawan", 
+                ttl: "Kediri, 15 Juni 2010",
+                role: "Infographics Specialist", 
+                img: "assets/foto3.jpg", 
+                skills: "Canva, Ibispaint, Capcut", 
+                desc: "Menyusun dan merombak data teknis yang kompleks menjadi materi publikasi visual, bagan alur sistem, serta poster infografis yang mudah dipahami oleh audiens umum." 
+            },
+            { 
+                code: "// SYNC_NODE_DELTA", 
+                fullname: "Dimas Catur Ceisar Pamungkas", 
+                ttl: "Kediri, 10 Maret 2010",
+                role: "Programmer", 
+                img: "assets/foto4.jpg", 
+                skills: "Vscode, Unity, Canva",
+                desc: "Bertanggung jawab penuh atas logika mekanik, menyusun arsitektur sistem kontrol, serta menangani seluruh integrasi coding pemrograman di dalam inti proyek ZARD Interactive." 
+            }
+        ];
+
+        let currentIndex = 0;
+
+        // Fungsi ini sudah diperbaiki agar ikut menyalin data role ke halaman depan otomatis
+        function syncGridFront() {
+            teamMembers.forEach((member, idx) => {
+                const nameEl = document.getElementById(`grid-name-${idx}`);
+                const imgEl = document.getElementById(`grid-img-${idx}`);
+                const roleEl = document.getElementById(`grid-role-${idx}`);
+                if(nameEl) nameEl.innerText = member.fullname;
+                if(imgEl) imgEl.src = member.img;
+                if(roleEl) roleEl.innerText = member.role;
+            });
+        }
+        window.onload = function() {
+            syncGridFront();
+        };
+
+        function showFullProfile(index) {
+            document.getElementById('content-container').classList.remove('active-screen');
+            setTimeout(() => {
+                injectProfileData(index);
+                document.getElementById('full-profile-screen').classList.add('active-screen');
+            }, 300);
+        }
+
+        function closeFullProfile() {
+            document.getElementById('full-profile-screen').classList.remove('active-screen');
+            setTimeout(() => {
+                document.getElementById('content-container').classList.add('active-screen');
+            }, 300);
+        }
+
+        function injectProfileData(index) {
+            currentIndex = index;
+            const data = teamMembers[index];
+            document.getElementById('p-code').innerText = data.code;
+            document.getElementById('p-img').src = data.img;
+            document.getElementById('p-fullname').innerText = data.fullname;
+            document.getElementById('p-ttl').innerText = data.ttl;
+            document.getElementById('p-role').innerText = data.role;
+            document.getElementById('p-skills').innerText = data.skills;
+            document.getElementById('p-desc').innerText = data.desc;
+        }
+
+        function navigateLoop(direction) {
+            let newIndex = currentIndex + direction;
+            if (newIndex >= teamMembers.length) {
+                newIndex = 0;
+            } else if (newIndex < 0) {
+                newIndex = teamMembers.length - 1;
+            }
+
+            const slideCard = document.getElementById('active-slide-card');
+            const moveOutX = direction > 0 ? '-100px' : '100px';
+            
+            slideCard.style.opacity = '0';
+            slideCard.style.transform = `translateX(${moveOutX}) scale(0.95)`;
+            
+            setTimeout(() => {
+                injectProfileData(newIndex);
+                
+                const moveInX = direction > 0 ? '100px' : '-100px';
+                slideCard.style.transition = 'none';
+                slideCard.style.transform = `translateX(${moveInX}) scale(0.95)`;
+                
+                slideCard.offsetHeight; 
+                
+                slideCard.style.transition = 'all 0.4s cubic-bezier(0.25, 1, 0.5, 1)';
+                slideCard.style.opacity = '1';
+                slideCard.style.transform = 'translateX(0) scale(1)';
+            }, 250);
+        }
+
+        function enterStudio() {
+            document.getElementById('welcome-screen').classList.remove('active-screen');
+            setTimeout(() => { document.getElementById('main-menu-screen').classList.add('active-screen'); }, 300);
+        }
+
+        function openTab(paneId) {
+            document.getElementById('main-menu-screen').classList.remove('active-screen');
+            const panes = document.querySelectorAll('.tab-pane-content');
+            panes.forEach(pane => { pane.classList.remove('d-flex'); pane.classList.add('d-none'); });
+            document.getElementById('content-container').classList.add('active-screen');
+            const targetPane = document.getElementById(paneId);
+            targetPane.classList.remove('d-none'); targetPane.classList.add('d-flex');
+        }
+
+        function backToMenu() {
+            document.getElementById('content-container').classList.remove('active-screen');
+            setTimeout(() => { document.getElementById('main-menu-screen').classList.add('active-screen'); }, 300);
+        }
+
+        const canvas = document.getElementById('binary-canvas'); const ctx = canvas.getContext('2d');
+        function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+        resizeCanvas(); window.addEventListener('resize', resizeCanvas);
+        const binaryChars = ['0', '1']; const fontSize = 14; const columns = canvas.width / fontSize; const rainDrops = [];
+        for (let x = 0; x < columns; x++) { rainDrops[x] = 1; }
+        function drawBinaryRain() {
+            ctx.fillStyle = 'rgba(13, 11, 20, 0.12)'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = 'rgba(168, 85, 247, 0.22)'; ctx.font = fontSize + 'px monospace';
+            for (let i = 0; i < rainDrops.length; i++) {
+                const text = binaryChars[Math.floor(Math.random() * binaryChars.length)]; ctx.fillText(text, i * fontSize, rainDrops[i] * fontSize);
+                if (rainDrops[i] * fontSize > canvas.height && Math.random() > 0.975) { rainDrops[i] = 0; } rainDrops[i]++;
+            }
+        }
+        setInterval(drawBinaryRain, 30);
+    </script>
+</body>
+</html>
